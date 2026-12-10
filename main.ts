@@ -1,8 +1,1 @@
-const fs = require('fs');
-const name = fs.readdirSync('/input')[0];
-const text = fs.readFileSync('/input/' + name, 'utf8');
-const lines = text.split('\n').slice(1, -1);
-const encoded = lines.map((line) =>
-  line.replace(/(.)\1*/g, (run) => run.length + run[0])
-);
-fs.writeFileSync('/output/' + name.slice(0, -2) + 'out', encoded.join('\n'));
+f=require('fs');i=f.readdirSync('/input')[0];s=f.readFileSync('/input/'+i,'utf8');o=s.split('\n').slice(1,-1).map(l=>l.replace(/(.)\1*/g,m=>m.length+m[0])).join('\n');f.writeFileSync('/output/'+i.slice(0,-2)+'out',o)
